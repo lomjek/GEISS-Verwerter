@@ -3,7 +3,6 @@ module zahl.wandel;
 import std.conv : to;
 import std.array : split;
 import std.range : retro;
-import std.bigint : BigInt;
 import std.math : trunc;
 import std.bitmanip : nativeToLittleEndian, littleEndianToNative;
 
@@ -16,11 +15,11 @@ import zahl.bruch;
 import zahl.helfer;
 
 public pure nothrow @safe @nogc
-bool ist_zahl(dstring wort)
+bool ist_zahl(string wort)
 {
   bool allDigits = wort.length > 0;
 
-  foreach (dchar c; wort)
+  foreach (char c; wort)
   {
     if (c < '0' || c > '9')
     {
@@ -33,43 +32,100 @@ bool ist_zahl(dstring wort)
   return allDigits;
 }
 
-/// ALS ZAHL str => ubyte[]
-private ubyte[] als_zahl_us(dstring wort)
+//region ALS_ZAHL => ZAHL
+private pure nothrow @safe @nogc
+ubyte ziffer(char z)
 {
-  BigInt bgi = BigInt(wort);
-  return als_zahl_ub(bgi);
+  switch (z)
+  {
+  case '0':
+    return 0;
+  case '1':
+    return 1;
+  case '2':
+    return 2;
+  case '3':
+    return 3;
+  case '4':
+    return 4;
+  case '5':
+    return 5;
+  case '6':
+    return 6;
+  case '7':
+    return 7;
+  case '8':
+    return 8;
+  case '9':
+    return 9;
+  case 'A':
+  case 'a':
+    return 10;
+  case 'B':
+  case 'b':
+    return 11;
+  case 'C':
+  case 'c':
+    return 12;
+  case 'D':
+  case 'd':
+    return 13;
+  case 'E':
+  case 'e':
+    return 14;
+  case 'F':
+  case 'f':
+    return 15;
+  default:
+    return 0;
+  }
+}
+
+/// ALS ZAHL str => ubyte[]
+private
+Nzahl als_zahl_us(string wort, ubyte basis = 10)
+{
+  if (wort.length == 0 || basis < 2 || basis > 16 || !wort.ist_zahl)
+    return Nzahl();
+
+  Nzahl fertig;
+
+  foreach (char c; wort)
+  {
+    ubyte stelle = ziffer(c);
+
+    if (stelle >= basis)
+      return Nzahl();
+
+    fertig = fertig * Nzahl([basis]) + Nzahl(stelle);
+  }
+
+  return fertig;
 }
 
 /// ALS ZAHL ulong => ubyte[]
 private ubyte[] als_zahl_uu(ulong num)
 {
-  BigInt bgi = BigInt(num);
-  return als_zahl_ub(bgi);
-}
-
-/// ALS ZAHL BigInt => ubyte[]
-private ubyte[] als_zahl_ub(BigInt bgi)
-{
   ubyte[] resultat;
 
-  if (bgi == 0)
+  if (num == 0)
   {
     return [0];
   }
 
-  while (bgi > 0)
+  while (num > 0)
   {
-    resultat ~= to!ubyte(bgi % 256);
-    bgi /= 256;
+    resultat ~= to!ubyte(num % 256);
+    num /= 256;
   }
 
   return resultat;
 }
 
-Zahl als_zahl(dstring wort)
+Zahl als_zahl(string wort)
 {
-  dstring vor_komma_stellen;
-  dstring nach_komma_stellen;
+  string vor_komma_stellen;
+  string nach_komma_stellen;
   bool positiv = true;
 
   if (wort[0] == '-')
@@ -78,7 +134,7 @@ Zahl als_zahl(dstring wort)
     wort = wort[1 .. wort.length];
   }
 
-  dstring[] parts = wort.split("."d);
+  string[] parts = wort.split(".");
 
   if (parts.length == 1)
     vor_komma_stellen = wort;
@@ -92,13 +148,13 @@ Zahl als_zahl(dstring wort)
     nach_komma_stellen = parts[1];
   }
 
-  ubyte[] vor_komma = als_zahl_us(vor_komma_stellen);
+  Nzahl vor_komma = als_zahl_us(vor_komma_stellen);
 
   Bruch bruch;
 
   if (nach_komma_stellen != "")
   {
-    ubyte[] nach_komma = als_zahl_us(nach_komma_stellen);
+    Nzahl nach_komma = als_zahl_us(nach_komma_stellen);
     ubyte[] nach_komma_länge = als_zahl_uu(nach_komma_stellen.length);
 
     bruch = Bruch(Nzahl(nach_komma), Nzahl(potenz(Nzahl([10]), Nzahl(nach_komma_länge))));
@@ -106,6 +162,7 @@ Zahl als_zahl(dstring wort)
 
   return Zahl(Gzahl(vor_komma, positiv), bruch);
 }
+//endregion
 
 /// Es nimmt die letzten vier ubytes und stopfft Sie in ein int.
 /// Keine garantie, wie negative Zahlen funktionieren werden.
@@ -130,7 +187,8 @@ int als_int(const Nzahl liste, bool throw_on_overflow = true)
   int resultat = cast(int) kurze_liste[0]
     | (cast(int) kurze_liste[1] << 8)
     | (
-      cast(int) kurze_liste[2] << 16)
+      cast(
+        int) kurze_liste[2] << 16)
     | (cast(int) kurze_liste[3] << 24);
 
   return resultat;

@@ -218,7 +218,7 @@ class EingebauteFunktion_Glied : Funktion_Glied
         throw new Fehler("Ich kann nicht anderes als Text in eine Zahl umwandeln.");
 
       string str = (*cast(Text*) text.wert).str;
-      Zahl z = als_zahl(str.to!dstring);
+      Zahl z = als_zahl(str);
 
       setze_variable(bereich, "ausgabe", new Wert(WertTyp.ZAHL, new Zahl(z)));
       return Wert();

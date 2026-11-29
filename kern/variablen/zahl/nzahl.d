@@ -6,6 +6,7 @@ import zahl.division;
 import fehler.parse_fehler;
 
 import core.memory : GC;
+import core.internal.hash : hashOf;
 
 import ext.algorithm : remove;
 
@@ -88,6 +89,15 @@ struct Nzahl
     return this.opCmp(other) == 0;
   }
 
+  public pure nothrow @nogc @trusted
+  size_t toHash() const
+  {
+    if (werte is null || länge == 0)
+      return hashOf(null);
+
+    return hashOf(werte[0 .. länge]);
+  }
+
   //MARK: opBinary
   Nzahl opBinary(string op, R)(const R other) const
   {
@@ -161,8 +171,6 @@ struct Nzahl
   private pure nothrow
   Nzahl subtrahiere(const Nzahl other) const
   {
-    Nzahl debg = Nzahl(this);
-
     if (this.opCmp(other) == -1)
       return Nzahl();
 

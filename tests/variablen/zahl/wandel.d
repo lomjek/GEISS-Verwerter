@@ -19,26 +19,26 @@ unittest
 
   {
     writeln("    ist_zahl");
-    assert(ist_zahl("123496876129348766123948761234987126349871234691234"d));
-    assert(!ist_zahl(" f_111123"d));
+    assert(ist_zahl("123496876129348766123948761234987126349871234691234"));
+    assert(!ist_zahl(" f_111123"));
     assert(!ist_zahl(""));
   }
   {
     writeln("    als_zahl");
-    Zahl z1 = als_zahl("123"d);
+    Zahl z1 = als_zahl("123");
     assert(z1.vor_komma.positiv == true);
 
-    Zahl z2 = als_zahl("-123"d);
+    Zahl z2 = als_zahl("-123");
     assert(z2.positiv == false);
 
-    Zahl z3 = als_zahl("12.34"d);
+    Zahl z3 = als_zahl("12.34");
     assert(z3.positiv == true);
     assert(z3.nach_komma != Bruch());
 
-    Zahl z4 = als_zahl("-12.34"d);
+    Zahl z4 = als_zahl("-12.34");
     assert(z4.positiv == false);
 
-    assertThrown!Exception(als_zahl("12.34.56"d));
+    assertThrown!Exception(als_zahl("12.34.56"));
   }
   {
     writeln("    als_int");
@@ -76,13 +76,14 @@ unittest
 
     Gzahl gNeg = Gzahl([0x05], false);
     assert(als_string(gNeg) == "-5");
-  }{
+  }
+  {
     writeln("    als_string(Zahl)");
 
-    Zahl zPos = als_zahl("123"d);
+    Zahl zPos = als_zahl("123");
     assert(als_string(zPos) == "123");
 
-    Zahl zNeg = als_zahl("-123.5"d);
+    Zahl zNeg = als_zahl("-123.5");
     assert(als_string(zNeg) == "-123.5");
   }
   {

@@ -80,13 +80,13 @@ Glied[] lese_linie(dstring linie)
 
     if (wort_liste.length > i + 2)
     {
-      if (wort.ist_zahl && wort_liste[i + 1] == ".")
+      if (wort.to!string.ist_zahl && wort_liste[i + 1] == ".")
       {
         Zahl z;
 
-        if ((wort_liste[i + 2]).ist_zahl)
+        if ((wort_liste[i + 2]).to!string.ist_zahl)
         {
-          z = als_zahl(wort ~ wort_liste[i + 1] ~ wort_liste[i + 2]);
+          z = als_zahl((wort ~ wort_liste[i + 1] ~ wort_liste[i + 2]).to!string);
 
           wort_liste = wort_liste.remove(i + 2);
           wort_liste = wort_liste.remove(i + 1);
@@ -94,7 +94,7 @@ Glied[] lese_linie(dstring linie)
         }
         else
         {
-          z = als_zahl(wort);
+          z = als_zahl(wort.to!string);
 
           wort_liste = wort_liste.remove(i + 1);
           wort_liste_length--;
@@ -121,9 +121,9 @@ Glied[] lese_linie(dstring linie)
     }
 
     // Werte
-    if (wort.ist_zahl)
+    if (wort.to!string.ist_zahl)
     {
-      token_liste ~= new Wert_Glied(Wert(WertTyp.ZAHL, new Zahl(als_zahl(wort))));
+      token_liste ~= new Wert_Glied(Wert(WertTyp.ZAHL, new Zahl(als_zahl(wort.to!string))));
       continue;
     }
 
