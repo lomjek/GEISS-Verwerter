@@ -19,5 +19,4 @@ interpreter-test-default
 # TYPST DOKUMENTATION STUFF
 **/.typstify
 dokumentation/output/
-**/*.pdf
 

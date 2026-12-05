@@ -5,6 +5,7 @@ import ext.prints;
 import ext.klasse : instanceof, is_class;
 import ext.algorithm : contains, remove, startsWith, endsWith, filter;
 import ext.klasse : instanceof;
+import ext.enums : enum_werte;
 
 import glied.glied;
 import glied.wert_glied;
@@ -20,7 +21,6 @@ import wert;
 import std.conv : to;
 import std.stdio : write, writeln;
 import std.array : split, array;
-import std.traits : EnumMembers;
 
 // @ {} [] # \ || != ~
 
@@ -49,7 +49,7 @@ private Wert als_wert_wahrheit(dstring wort)
 Glied[] lese_linie(dstring linie)
 {
   // Mache Platz vor und nach den Operatoren, damit sie aufgetrennt werden
-  foreach (op; EnumMembers!OperatorenTyp)
+  foreach (op; enum_werte!OperatorenTyp)
   {
     dstring to_convert = [' ', operatoren_chars[op], ' '];
     linie = replaceAll(linie, operatoren_chars[op],

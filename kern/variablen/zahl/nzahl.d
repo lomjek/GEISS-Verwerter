@@ -5,7 +5,6 @@ import zahl.division;
 
 import fehler.parse_fehler;
 
-import core.memory : GC;
 import core.internal.hash : hashOf;
 
 import ext.algorithm : remove;
