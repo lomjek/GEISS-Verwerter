@@ -87,9 +87,9 @@ unittest
     assert(als_string(zNeg) == "-123.5");
   }
   {
-    writeln("    als_string(Bruch)");
-    assert(als_string(Bruch([0x03], [0x04])) == "0.75");
-    assert(als_string(Bruch([0x03], [0x06])) == "0.5");
-    assert(als_string(Bruch([0x03], [0x05])) == "0.6");
+    writeln("    als_string(Bruch)"); // Als string Bruch gibt nur die Stellen nach dem . aus.
+    assert(als_string(Bruch([0x03], [0x04])) == "75");
+    assert(als_string(Bruch([0x03], [0x06])) == "5");
+    assert(als_string(Bruch([0x03], [0x05])) == "6");
   }
 }

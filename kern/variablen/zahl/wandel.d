@@ -3,14 +3,13 @@ module zahl.wandel;
 import std.conv : to;
 import std.array : split;
 import std.range : retro;
-import std.math : trunc;
-import std.bitmanip : nativeToLittleEndian, littleEndianToNative;
 
 import ext.prints : Str_conv_typ;
 
 import zahl.zahl : Zahl;
 import zahl.gzahl : Gzahl;
 import zahl.nzahl : Nzahl;
+import zahl.division : DivisionResultat, dividiere;
 import zahl.bruch;
 import zahl.helfer;
 
@@ -104,7 +103,8 @@ Nzahl als_zahl_us(string wort, ubyte basis = 10)
 }
 
 /// ALS ZAHL ulong => ubyte[]
-private ubyte[] als_zahl_uu(ulong num)
+private pure nothrow @safe
+ubyte[] als_zahl_uu(ulong num)
 {
   ubyte[] resultat;
 
@@ -115,7 +115,7 @@ private ubyte[] als_zahl_uu(ulong num)
 
   while (num > 0)
   {
-    resultat ~= to!ubyte(num % 256);
+    resultat ~= cast(ubyte)(num % 256);
     num /= 256;
   }
 
@@ -312,7 +312,7 @@ string als_string_schön(const Zahl zahl)
   if (z.nach_komma.zähler.länge != 0 && z.nach_komma.nenner.länge != 0)
   {
     result ~= ".";
-    result ~= als_string(z.nach_komma).split(".")[1];
+    result ~= als_string(z.nach_komma);
   }
 
   return result;
@@ -333,75 +333,26 @@ string als_string(const Zahl z, Str_conv_typ typ = Str_conv_typ.AUSGABE)
 }
 
 // Bruch
-private pure nothrow @safe
-ubyte[] floatToLittleEndianBytes(float value)
+private
+string als_string_schön(const Bruch b, size_t precision = 6)
 {
-  ulong integerPart = (value >= cast(float) ulong.max) ? ulong.max : cast(ulong) trunc(value);
+  string bruch = "";
 
-  size_t byteCount = 1;
+  Nzahl dividend = b.zähler * Nzahl(10);
 
-  while (byteCount < ulong.sizeof &&
-    (integerPart >> (byteCount * 8)) != 0)
+  for (size_t i = 0; i < precision; i++)
   {
-    ++byteCount;
+    DivisionResultat dr = dividiere(dividend, b.nenner);
+
+    bruch ~= dr.quotient.als_string_schön();
+
+    if (dr.rest == Nzahl(0))
+      return bruch;
+
+    dividend = dr.rest * Nzahl(10);
   }
 
-  ubyte[] result = new ubyte[byteCount];
-
-  foreach (i; 0 .. byteCount)
-  {
-    result[i] = cast(ubyte)(integerPart >> (i * 8));
-  }
-
-  return result;
-}
-
-private pure nothrow @safe
-float littleEndianBytesToFloat(const(ubyte)[] bytes)
-{
-  ulong integerPart = 0;
-
-  foreach (i, value; bytes)
-  {
-    if (i >= ulong.sizeof)
-      break;
-
-    integerPart |= cast(ulong) value << (i * 8);
-  }
-
-  return cast(float) integerPart;
-}
-
-string als_string_schön(const Bruch b, size_t precision = 4)
-{
-  const Nzahl float_max = Nzahl(floatToLittleEndianBytes(float.max));
-
-  Nzahl zähler = Nzahl(b.zähler);
-  Nzahl nenner = Nzahl(b.nenner);
-
-  size_t max_size = zähler.länge > nenner.länge ? zähler.länge : nenner.länge;
-
-  zähler = right_pad(zähler, max_size);
-  nenner = right_pad(nenner, max_size);
-
-  if (max_size > precision)
-  {
-    zähler = Nzahl(zähler.werte[max_size - precision .. max_size]);
-    nenner = Nzahl(nenner.werte[max_size - precision .. max_size]);
-  }
-
-  while (zähler > float_max || nenner > float_max)
-  {
-    zähler = zähler / Nzahl([0x00, 0x01]);
-    nenner = nenner / Nzahl([0x00, 0x01]);
-  }
-
-  float oben = littleEndianBytesToFloat(zähler.werte[0 .. zähler.länge]);
-  float unten = littleEndianBytesToFloat(nenner.werte[0 .. nenner.länge]);
-
-  float resultat = oben / unten;
-
-  return resultat.to!string;
+  return bruch;
 }
 
 string als_string_internal(const Bruch b)
