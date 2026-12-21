@@ -16,7 +16,7 @@ import std.conv : to;
 
 debug
 {
-  import std.stdio : write, writeln;
+  import ext.prints;
 }
 
 // @ {} [] # \ || != ~
@@ -385,20 +385,20 @@ debug
       if (key == null)
         continue;
 
-      write(key.name ~ " ("d ~ key.uid.to!dstring ~ "): ["d);
+      print(key.name.to!string ~ " (" ~ key.uid.to!string ~ "): [");
 
       bool first = true;
       foreach (Variable var; key.variablen)
       {
         if (!first)
-          write(", ");
+          print(", ", "");
 
-        write(var.als_string);
+        print(var.als_string);
 
         first = false;
       }
 
-      writeln("]");
+      print("]");
     }
   }
 }

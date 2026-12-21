@@ -18,7 +18,6 @@ import glied;
 
 import wert;
 
-import std.stdio : writeln, write;
 import std.conv : to;
 
 // @ {} [] # \ || != ~
@@ -61,11 +60,11 @@ Programm_BlockGlied generiere_master_baum(Glied[] glieder_liste)
 
   debug
   {
-    write("BAUM: ");
+    print("BAUM: ", "");
     set_pen_trait(TextTrait.fgCyan);
     bgl.schreibe_baum;
     set_pen_trait(TextTrait.reset);
-    write("\n");
+    print("");
   }
 
   return bgl;
@@ -194,12 +193,10 @@ Glied[] generiere_linie(Glied[] glieder_liste)
   {
     debug
     {
-      write("GL (2.");
-      write(encounters);
-      write("): ");
-      set_pen_trait(TextTrait.fgGrey);
-      writeln(glieder_liste);
-      set_pen_trait(TextTrait.reset);
+      print("GL (2.", "");
+      print(encounters.to!string, "");
+      print("): ", "");
+      print(glieder_liste.to!string, "\n", TextTrait.fgGrey);
       encounters++;
     }
 
@@ -221,11 +218,9 @@ Glied[] generiere_linie(Glied[] glieder_liste)
     wiederholtes_MPO = mpo;
     debug
     {
-      set_pen_trait(TextTrait.fgGrey);
-      write(mpo);
-      write(" in List ");
-      writeln(glieder_liste);
-      set_pen_trait(TextTrait.reset);
+      print(mpo.toString(), "", TextTrait.fgGrey);
+      print(" in List ", "", TextTrait.fgGrey);
+      print(glieder_liste.to!string, "\n", TextTrait.fgGrey);
     }
 
     glieder_liste = baue_glied(glieder_liste, max_priority_index);

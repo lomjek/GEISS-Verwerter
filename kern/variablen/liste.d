@@ -158,10 +158,10 @@ struct Liste
       default:
         debug
         {
-          import std.stdio : write, writeln;
+          import ext.prints;
 
-          write("FEHLER: Der Operator kann nicht an Nzahl ausgeführt werden: ");
-          writeln(op);
+          print("FEHLER: Der Operator kann nicht an Nzahl ausgeführt werden: " ~ op,
+            "\n", TextTrait.fgRed);
         }
         throw new Fehler("Dieser Operator ist nicht toll für Listen: " ~ op);
       }

@@ -1,7 +1,5 @@
 module zahl.zahl;
 
-import ext.prints;
-
 import zahl.division;
 import zahl.bruch;
 import zahl.gzahl;
@@ -113,10 +111,10 @@ struct Zahl
       default:
         debug
         {
-          import std.stdio : write, writeln;
+          import ext.prints;
 
-          write("FEHLER: Der Operator kann nicht an Zahl ausgeführt werden: ");
-          writeln(op);
+          print("FEHLER: Der Operator kann nicht an Zahl ausgeführt werden: " ~ op,
+            "\n", TextTrait.fgRed);
         }
         return Zahl();
       }

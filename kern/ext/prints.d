@@ -8,8 +8,9 @@ import text;
 
 import wert;
 
-import std.stdio : write, writeln;
 import std.conv : to;
+
+import core.stdc.stdio : fwrite, stdout;
 
 // @ {} [] # \ || != ~
 
@@ -39,9 +40,35 @@ enum TextTrait : string
   bgWhite = "\033[47m"
 }
 
+public nothrow @trusted @nogc
 void set_pen_trait(TextTrait tt = TextTrait.reset)
 {
-  write(cast(string) tt);
+  string tts = cast(string) tt;
+  fwrite(tts.ptr, 1, tts.length, stdout);
+}
+
+public nothrow @trusted @nogc
+void reset_pen_trait()
+{
+  set_pen_trait();
+}
+
+public nothrow @trusted @nogc
+void print(
+  scope const(char)[] s,
+  scope const(char)[] end = "\n",
+  scope const(TextTrait) text_trait = TextTrait.reset)
+{
+  set_pen_trait(text_trait);
+
+  if (s.length)
+    fwrite(s.ptr, 1, s.length, stdout);
+
+  if (end.length)
+    fwrite(end.ptr, 1, end.length, stdout);
+
+  if (text_trait != TextTrait.reset)
+    set_pen_trait();
 }
 
 enum Str_conv_typ
@@ -52,36 +79,33 @@ enum Str_conv_typ
 }
 
 //region REPL
-void print_prompt()
-{
-  set_pen_trait(TextTrait.fgMagenta);
-  write(">>> ");
-  set_pen_trait(TextTrait.reset);
-}
-
 void print_continuation()
 {
   set_pen_trait(TextTrait.fgMagenta);
-  write("... ");
+  print("... ", "");
   set_pen_trait(TextTrait.reset);
 }
 
 void schreibe_hilfe()
 {
-  set_pen_trait(TextTrait.fgGreen);
-  writeln("Schön dich hier zu sehen. Vor dir hast du GEISS, meine kleine Programmiersprache");
-  set_pen_trait();
-  writeln("Falls du dieses Program zum ersten Mal benutzt, wäre es gescheit ein keines Bis-");
-  writeln("chen meiner Dokumentation zu lesen, wenn du aber zu faul bist, dann hier einige");
-  writeln("nützliche Informationen:");
-  writeln;
-  writeln("varbiable x // Damit erstellst du eine Variable.");
-  writeln("x <- 'Hallo Welt' // So kannst du einen Wert in die Variable schreiben");
-  writeln("schreibe x // So kannst du deinen Text in die Ausgabe schreiben.");
-  writeln;
-  writeln("Um dies Programm zu verlassen, schreibe 'beende programm' in die Eingabe,");
-  writeln("oder drücke ctrl+C auf deiner Tastatur.");
-  writeln;
-  writeln("Viel Spass");
+  print(
+    "Schön dich hier zu sehen. Vor dir hast du GEISS, meine kleine Programmiersprache", "\n", TextTrait
+      .fgGreen);
+
+  print(
+    `
+    Falls du dieses Program zum ersten Mal benutzt, wäre es gescheit ein keines Bischen
+    meiner Dokumentation zu lesen, wenn du aber zu faul bist, dann hier einige
+    nützliche Informationen:
+
+    varbiable x // Damit erstellst du eine Variable.
+    x <- 'Hallo Welt' // So kannst du einen Wert in die Variable schreiben
+    schreibe(x) // So kannst du deinen Text in die Ausgabe schreiben.
+    
+    Um dies Programm zu verlassen, schreibe 'beende programm' in die Eingabe,
+    oder drücke ctrl+C auf deiner Tastatur.
+
+    Viel Spass!
+  `);
 }
 //endregion

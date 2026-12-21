@@ -1,5 +1,7 @@
 module glied.schleife_glied;
 
+import ext.prints;
+
 import glied.block_glied : BlockGlied;
 import glied.glied : Glied;
 import glied.signal_glied : Signal, SignalTyp;
@@ -12,7 +14,6 @@ import variablen.speicher;
 import variablen.variable;
 import liste;
 
-import std.stdio : write, writeln;
 import std.conv : to;
 
 // @ {} [] # \ || != ~
@@ -24,11 +25,11 @@ class Solange_BlockGlied : BlockGlied
 
   override public void schreibe_baum()
   {
-    write("[SOLANGE ");
+    print("[SOLANGE ", "");
     bedingung.schreibe_baum();
-    write("]{");
+    print("]{", "");
     schreibe_glied_liste(this.aktionen);
-    write("}");
+    print("}", "");
   }
 
   private bool erfüllt(uint bereich)
@@ -75,11 +76,11 @@ class Wiederhole_BlockGlied : BlockGlied
 
   override public void schreibe_baum()
   {
-    write("[WIEDERHOLE ");
+    print("[WIEDERHOLE ", "");
     wiederholungen.schreibe_baum();
-    write("]{");
+    print("]{", "");
     schreibe_glied_liste(this.aktionen);
-    write("}");
+    print("}", "");
   }
 
   override public Wert verwerte(uint bereich)
@@ -141,16 +142,16 @@ class Pro_Von_BlockGlied : BlockGlied
 
   override public void schreibe_baum()
   {
-    write("[PRO ");
-    write(var_name);
-    write(" VON ");
+    print("[PRO ", "");
+    print(var_name.to!string, "");
+    print(" VON ", "");
 
     if (liste !is null)
       liste.schreibe_baum();
 
-    write("]{");
+    print("]{", "");
     schreibe_glied_liste(this.aktionen);
-    write("}");
+    print("}", "");
   }
 
   override public Wert verwerte(uint bereich)

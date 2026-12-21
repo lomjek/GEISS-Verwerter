@@ -12,7 +12,6 @@ import liste;
 import zahl;
 import wert;
 
-import std.stdio : write, writeln;
 import std.conv : to;
 
 // @ {} [] # \ || != ~
@@ -25,13 +24,13 @@ class OperationGlied : Glied
 
   override void schreibe_baum()
   {
-    write("{");
+    print("{", "");
     werte[0].schreibe_baum();
-    write(" ");
-    write(operationenTyp);
-    write(" ");
+    print(" ", "");
+    print(operationenTyp.to!string, "");
+    print(" ", "");
     werte[1].schreibe_baum();
-    write("}");
+    print("}", "");
   }
 
   override Wert verwerte(uint bereich)
@@ -122,15 +121,18 @@ class OperationGlied : Glied
 // War nur temporär, damit neue_linien etc funktionieren.
 class SeparatorGlied : Glied
 {
-  override public void schreibe_baum(){
-    write("[SEPARATOR]");
+  override public void schreibe_baum()
+  {
+    print("[SEPARATOR]", "");
   }
 
-  override public Wert verwerte(uint bereich){
+  override public Wert verwerte(uint bereich)
+  {
     return Wert(WertTyp.INVALID, null);
   }
 
-  override public bool ist_vollständig(){
+  override public bool ist_vollständig()
+  {
     return true;
   }
 

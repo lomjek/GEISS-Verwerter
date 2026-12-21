@@ -19,7 +19,6 @@ import text;
 import wert;
 
 import std.conv : to;
-import std.stdio : write, writeln;
 import std.array : split, array;
 
 // @ {} [] # \ || != ~
@@ -151,10 +150,8 @@ Glied[] lese_linie(dstring linie)
 
   debug
   {
-    write("GL (1.0): ");
-    set_pen_trait(TextTrait.fgGrey);
-    writeln(token_liste);
-    set_pen_trait();
+    print("GL (1.0): ", "");
+    print(token_liste.to!string, "\n", TextTrait.fgGrey);
   }
 
   size_t length = token_liste.length;
@@ -253,10 +250,8 @@ Glied[] lese_linie(dstring linie)
 
   debug
   {
-    write("GL (1.1): ");
-    set_pen_trait(TextTrait.fgGrey);
-    writeln(glieder_liste);
-    set_pen_trait();
+    print("GL (1.1): ", "");
+    print(glieder_liste.to!string, "\n", TextTrait.fgGrey);
   }
 
   return glieder_liste;

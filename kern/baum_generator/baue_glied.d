@@ -10,7 +10,8 @@ import fehler;
 import schlüsselwörter : SchlüsselWort;
 import operatoren;
 
-import std.stdio : write, writeln;
+import ext.prints : print, TextTrait;
+import std.conv : to;
 
 // @ {} [] # \ || != ~
 
@@ -48,7 +49,7 @@ Glied[] baue_glied(Glied[] glieder_liste, size_t glied_index)
   else if (glied.is_class!Pro_Von_BlockGlied)
     return baue_glied_Pro_Von_Glied(cast(Pro_Von_BlockGlied) glied, glieder_liste, glied_index);
 
-  writeln("WARNUNG: Nichts wurde geparst.");
+  print("WARNUNG: Nichts wurde geparst.", "\n", TextTrait.fgYellow);
   return glieder_liste;
 }
 
@@ -109,7 +110,7 @@ Glied[] baue_glied_SetzeVarGlied(Setze_Variable_Glied svg, Glied[] glieder_liste
   }
   else
   {
-    writeln(vorher_glied);
+    print(vorher_glied.to!string);
     throw new Parse_Fehler("Variablennamen unbekannt!");
   }
 
@@ -120,7 +121,7 @@ Glied[] baue_glied_Falls_Glied(Falls_BlockGlied glied, Glied[] glieder_liste, si
 {
   if ((glied_index + 2) >= glieder_liste.length)
   {
-    writeln(glied_index, glieder_liste);
+    print(glied_index.to!string ~ " " ~ glieder_liste.to!string);
     throw new Parse_Fehler(
       "Das Wort Falls ist zu nahe am Ende...");
   }

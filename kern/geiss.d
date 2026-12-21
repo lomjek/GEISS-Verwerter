@@ -10,7 +10,6 @@ import zahl;
 import ext.prints;
 import ext.datei;
 
-import std.stdio : write, writeln;
 import std.conv : to;
 
 // @ {} [] # \ || != ~
@@ -21,9 +20,7 @@ int main(string[] args)
   {
     repl_mode = true;
 
-    set_pen_trait(TextTrait.fgGreen);
-    writeln("Willkommen bei GEISS! Version: <Alpha.1>");
-    set_pen_trait(TextTrait.reset);
+    print("Willkommen bei GEISS! Version: <Alpha.1 + X>", "\n", TextTrait.fgGreen);
 
     enter_repl_loop();
 
@@ -40,6 +37,6 @@ int main(string[] args)
     return bekomme_return_status;
   }
 
-  writeln("Entweder ohne Argumente für REPL, oder aber mit einer Datei, als Argument....");
+  print("Entweder ohne Argumente für REPL, oder aber mit einer Datei, als Argument....");
   return 1;
 }

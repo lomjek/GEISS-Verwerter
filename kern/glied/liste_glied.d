@@ -11,7 +11,8 @@ import glied.glied : Glied;
 import glied.wert_glied : Wert_Glied;
 import glied.variablen_glied : Lese_Variable_Glied;
 
-import std.stdio : write;
+import ext.prints : print;
+
 import std.conv : to;
 
 //MARK: ListeWert_Glied
@@ -43,19 +44,19 @@ class ListeWert_Glied : Wert_Glied
 
   override public void schreibe_baum()
   {
-    write("[LISTE]{");
+    print("[LISTE]{", "");
 
     bool first_run = true;
     foreach (Glied glied; this.werte)
     {
       if (!first_run)
-        write(", ");
+        print(", ", "");
 
       glied.schreibe_baum;
 
       first_run = false;
     }
-    write("}");
+    print("}", "");
   }
 
   override public string toString() const
@@ -140,11 +141,11 @@ class LiesListeElement_Glied : Glied
   override public
   void schreibe_baum()
   {
-    write("[LIES_ELEMENT ");
+    print("[LIES_ELEMENT ", "");
     index.schreibe_baum;
-    write("]{");
+    print("]{", "");
     liste.schreibe_baum;
-    write("}");
+    print("}", "");
   }
 
   public pure nothrow @safe @nogc
@@ -214,13 +215,13 @@ class SetzeListeElement_Glied : Glied
   override public
   void schreibe_baum()
   {
-    write("[SETZTE_ELEMENT ");
+    print("[SETZTE_ELEMENT ", "");
     index.schreibe_baum;
-    write("]{");
+    print("]{", "");
     liste.schreibe_baum;
-    write(" / ");
+    print(" / ", "");
     neuer_wert.schreibe_baum;
-    write("}");
+    print("}", "");
   }
 
   public pure nothrow @safe @nogc

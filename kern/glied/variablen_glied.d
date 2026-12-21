@@ -10,7 +10,8 @@ import liste;
 import glied.glied;
 import glied.wert_glied : WT_Glied;
 
-import std.stdio : write;
+import ext.prints;
+
 import std.conv : to;
 
 // @ {} [] # \ || != ~
@@ -40,7 +41,7 @@ class Erstelle_Variable_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("[ERSTELLE_VARIABLE]{" ~ var_name ~ "}");
+    print("[ERSTELLE_VARIABLE]{" ~ var_name.to!string ~ "}", "");
   }
 
   override public bool ist_vollständig()
@@ -89,9 +90,9 @@ class Setze_Variable_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("[SETZE_VARIABLE " ~ var_name ~ "]{");
+    print("[SETZE_VARIABLE " ~ var_name.to!string ~ "]{", "");
     assign_wert.schreibe_baum;
-    write("}");
+    print("}", "");
   }
 
   override public bool ist_vollständig()
@@ -127,7 +128,7 @@ class Lese_Variable_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("{" ~ var_name ~ "}");
+    print("{" ~ var_name.to!string ~ "}", "");
   }
 
   override public bool ist_vollständig()

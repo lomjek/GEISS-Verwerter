@@ -102,10 +102,10 @@ struct Gzahl
       default:
         debug
         {
-          import std.stdio : write, writeln;
+          import ext.prints;
 
-          write("FEHLER: Der Operator kann nicht an Nzahl ausgeführt werden: ");
-          writeln(op);
+          print("FEHLER: Der Operator kann nicht an Nzahl ausgeführt werden: " ~ op,
+            "\n", TextTrait.fgRed);
         }
         return Gzahl();
       }
@@ -143,9 +143,10 @@ struct Gzahl
     //Man sollte hier nie anlangen...
     debug
     {
-      import std.stdio : write, writeln;
+      import ext.prints;
 
-      write("FEHLER: Diese zwei Zahlen könnte man eigentlich nicht addieren...");
+      print("FEHLER: Diese zwei Zahlen könnte man eigentlich nicht addieren...",
+        "\n", TextTrait.fgRed);
     }
     return Gzahl();
   }

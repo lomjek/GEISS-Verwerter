@@ -17,7 +17,7 @@ import zahl;
 import liste;
 import text;
 
-import std.stdio : writeln, write, readln;
+import std.stdio : readln;
 import std.conv : to;
 
 // @ {} [] # \ || != ~
@@ -30,11 +30,11 @@ class Funktion_Abrufen_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("[FUNKTION ");
-    write(identifier);
-    write("]{");
-    write(argumente.to!string);
-    write("}");
+    print("[FUNKTION ", "");
+    print(identifier.to!string, "");
+    print("]{", "");
+    print(argumente.to!string, "");
+    print("}", "");
   }
 
   override public Wert verwerte(uint bereich)
@@ -108,7 +108,7 @@ class Funktion_Abrufen_Glied : Glied
     }
     else
     {
-      debug writeln("Mehrere argumente noch nicht implementiert");
+      debug print("Mehrere Returns noch nicht implementiert");
     }
 
     lösche_bereich(neuer_bereich);
@@ -143,7 +143,7 @@ class Funktion_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("F");
+    print("F");
     körper.schreibe_baum();
   }
 
@@ -192,7 +192,7 @@ class EingebauteFunktion_Glied : Funktion_Glied
     {
     case MethodenTyp.PRINT:
       Wert text = *cast(Wert*) lies_variable(bereich, "eingabe").wert;
-      writeln(text.als_string(Str_conv_typ.AUSGABE));
+      print(text.als_string(Str_conv_typ.AUSGABE));
       return Wert();
 
     case MethodenTyp.ALS_TEXT:
@@ -225,7 +225,7 @@ class EingebauteFunktion_Glied : Funktion_Glied
 
     case MethodenTyp.EINGABE:
       Wert text = *cast(Wert*) lies_variable(bereich, "aufforderung").wert;
-      write(text.als_string(Str_conv_typ.AUSGABE));
+      print(text.als_string(Str_conv_typ.AUSGABE), "");
 
       string eingabe = readln();
       eingabe = eingabe[0 .. eingabe.length - 1];
@@ -297,7 +297,7 @@ class EingebauteFunktion_Glied : Funktion_Glied
 
   override public void schreibe_baum()
   {
-    write(typ.to!string);
+    print(typ.to!string, "");
   }
 
   override string toString() const
@@ -375,9 +375,9 @@ class FunktionErstellen_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("[ERSTELLE_FUNKTION]{" ~ var_name ~ ", ");
+    print("[ERSTELLE_FUNKTION]{" ~ var_name.to!string ~ ", ", "");
     körper.schreibe_baum;
-    write("}");
+    print("}", "");
   }
 
   override public bool ist_vollständig()

@@ -3,7 +3,7 @@ module glied.signal_glied;
 import glied.glied;
 import wert;
 
-import std.stdio : write, writeln;
+import ext.prints : print;
 
 // @ {} [] # \ || != ~
 
@@ -45,7 +45,7 @@ class Beende_Funktion_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("{BEENDE_FUNKTION}");
+    print("{BEENDE_FUNKTION}", "");
   }
 
   override public bool ist_vollständig()
@@ -68,7 +68,7 @@ class Beende_Programm_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("{BEENDE_PROGRAMM}");
+    print("{BEENDE_PROGRAMM}", "");
   }
 
   override public bool ist_vollständig()
@@ -91,7 +91,7 @@ class Beende_Schleife_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("{BEENDE_SCHLEIFE}");
+    print("{BEENDE_SCHLEIFE}", "");
   }
 
   override public bool ist_vollständig()

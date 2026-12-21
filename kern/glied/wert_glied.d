@@ -1,6 +1,5 @@
 module glied.wert_glied;
 
-import std.stdio : write;
 import std.conv : to;
 
 import wert;
@@ -28,7 +27,7 @@ class Wert_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write(wert.als_string(Str_conv_typ.AST));
+    print(wert.als_string(Str_conv_typ.AST), "");
   }
 
   override public string toString() const
@@ -59,7 +58,7 @@ class WT_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write(vt.to!string);
+    print(vt.to!string, "");
   }
 
   public pure nothrow @safe

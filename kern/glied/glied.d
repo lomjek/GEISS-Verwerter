@@ -1,6 +1,7 @@
 module glied.glied;
 
-import std.stdio : write;
+import ext.prints;
+
 import std.conv : to;
 
 import wert;
@@ -27,7 +28,7 @@ class SW_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write(sw.to!string);
+    print(sw.to!string, "");
   }
 
   override public bool ist_vollständig()
@@ -58,9 +59,9 @@ class Nicht_Glied : Glied
 
   override public void schreibe_baum()
   {
-    write("[NICHT]{");
+    print("[NICHT]{", "");
     zu_negieren.schreibe_baum();
-    write("}");
+    print("}", "");
   }
 
   override public bool ist_vollständig()

@@ -7,9 +7,8 @@ import wert;
 
 import interpreter : repl_mode;
 
-import ext.prints : Str_conv_typ;
+import ext.prints : Str_conv_typ, print, TextTrait;
 
-import std.stdio : writeln, write;
 import std.conv : to;
 
 // @ {} [] # \ || != ~
@@ -20,9 +19,9 @@ class BlockGlied : Glied
 
   override public void schreibe_baum()
   {
-    write("[BLOCK]{");
+    print("[BLOCK]{", "");
     schreibe_glied_liste(this.aktionen);
-    write("}");
+    print("}", "");
   }
 
   protected void schreibe_glied_liste(Glied[] glied_liste)
@@ -31,7 +30,8 @@ class BlockGlied : Glied
     foreach (Glied aktion; glied_liste)
     {
       if (!first)
-        write(", ");
+        print(", ", "");
+
       aktion.schreibe_baum;
       first = false;
     }
@@ -51,8 +51,8 @@ class BlockGlied : Glied
       Wert resultat = aktion.verwerte(bereich);
       debug
       {
-        write("Rückgabewert: ");
-        writeln(resultat.als_string(Str_conv_typ.INTERNAL));
+        print("Rückgabewert: ", "");
+        print(resultat.als_string(Str_conv_typ.INTERNAL));
       }
     }
   }
@@ -94,7 +94,7 @@ class Programm_BlockGlied : BlockGlied
       }
       resultat = Wert(WertTyp.INVALID, null);
       if (s.signal_typ != SignalTyp.BEENDE_PROGRAMM)
-        writeln("WARNUNG: Das Programm wurde mit einem invalidem Signal beendet.");
+        print("WARNUNG: Das Programm wurde mit einem invalidem Signal beendet.", TextTrait.fgYellow);
     }
 
     return resultat;
@@ -118,12 +118,12 @@ class Falls_BlockGlied : BlockGlied
 
   override public void schreibe_baum()
   {
-    write("[FALLS ");
+    print("[FALLS ", "");
     if (bedingung !is null)
       bedingung.schreibe_baum();
-    write("]{");
+    print("]{", "");
     schreibe_glied_liste(aktionen);
-    write("}");
+    print("}", "");
   }
 
   override public Wert verwerte(uint bereich)
@@ -152,7 +152,7 @@ class Sonst_BlockGlied : BlockGlied
 {
   override public void schreibe_baum()
   {
-    write("(Sonst_Block) INVALID");
+    print("(Sonst_Block) INVALID", "");
   }
 
   override public Wert verwerte(uint bereich)
@@ -178,13 +178,13 @@ class Falls_Sonst_BlockGlied : Falls_BlockGlied
 
   override public void schreibe_baum()
   {
-    write("[FALLS ");
+    print("[FALLS ", "");
     bedingung.schreibe_baum();
-    write("]{{");
+    print("]{{", "");
     schreibe_glied_liste(this.aktionen);
-    write("} / {");
+    print("} / {", "");
     schreibe_glied_liste(this.sonst_aktionen);
-    write("}}");
+    print("}}", "");
   }
 
   override public Wert verwerte(uint bereich)
